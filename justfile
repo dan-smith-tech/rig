@@ -84,7 +84,6 @@ _common:
 # --- pc ---
 
 pc_packages := replace_regex("
-    ddcutil
     gamescope
     lib32-nvidia-utils
     nvidia-open
@@ -116,9 +115,6 @@ _pc:
     sudo systemctl enable --now ollama
     until ollama list > /dev/null 2>&1; do sleep 1; done
     ollama pull qwen3.8:27b
-
-    # start sunshine with the session
-    systemctl --user enable sunshine
 
 pc: _common _pc
     sudo hostnamectl set-hostname novigrad

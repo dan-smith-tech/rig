@@ -425,11 +425,17 @@ Use the phone as a mouse and keyboard to drive the HTPC. `kdeconnect` is install
 
 #### Steam
 
-`Steam` is not a browser app. The games run on the pc (novigrad), and the homelab streams the pc's display to the TV: Moonlight on the homelab, paired with Sunshine on the pc. `moonlight-qt`, `sunshine` and `ddcutil` are installed from the justfile, and the Sunshine user service is enabled on the pc. Pair once on first use: Sunshine shows a PIN that you enter in the Moonlight client; the pairing then persists in `~/.config/sunshine` on the pc and `~/.config/Moonlight Game Streaming Project` on the homelab.
+`Steam` is not a browser app. The games run on the pc (novigrad), and the homelab streams the pc's display to the TV: Moonlight on the homelab, paired with Sunshine on the pc. `moonlight-qt` and `sunshine` are installed from the justfile. Pair once on first use: Sunshine shows a PIN that you enter in the Moonlight client; the pairing then persists in `~/.config/sunshine` on the pc and `~/.config/Moonlight Game Streaming Project` on the homelab.
+
+Sunshine does not start on boot. To start streaming:
 
 1. On the pc, set the monitor to 16:9 (1920x1080) and turn HDR off, as the TV is SDR. 1920x1080 is used for streaming because the panel/driver rejects 2560x1440.
-2. Choose `Steam` in the dropdown. The homelab restarts its Plasma session (so the stream starts fresh) and `htpc-session` runs `moonlight stream` on the `Steam` app at 1080p60. Sunshine opens Steam Big Picture when the stream starts and closes it when the stream ends.
-3. When done, choose `Off` (or any other app) to stop the stream, then restore the monitor to the 21:9 desktop (3440x1440) and turn HDR back on.
+2. Choose `Steam` in the dropdown. The homelab starts (or restarts) its Plasma session (so the stream starts fresh) and `htpc-session` runs `moonlight stream` on the `Steam` app at 1080p60. It simply waits until the pc is ready.
+3. On the pc, open the **Sunshine** app, which starts the Sunshine user service. Moonlight connects and the stream begins. Sunshine opens Steam Big Picture when the stream starts and closes it when the stream ends.
+
+When done, choose `Off` in the dropdown to stop the stream, then restore the monitor to the 21:9 desktop (3440x1440) and turn HDR back on.
+
+Sunshine keeps running on the pc after the stream ends; stop it with `systemctl --user stop app-dev.lizardbyte.app.Sunshine` if you want.
 
 Nothing on the pc is automated in this flow; the display is set manually. The `Steam` cases in `htpc-launch` and `htpc-session` are generated on the homelab by `_homelab` in the justfile.
 
