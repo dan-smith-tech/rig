@@ -183,6 +183,7 @@
     "nginx": true,
     "php": true,
     "scss": true,
+    "tera": true,
     "toml": true,
     "xml": true,
   },
@@ -191,5 +192,18 @@
     "show_type_hints": true,
     "show_parameter_hints": true,
     "show_other_hints": true,
+  },
+  "file_types": {
+    "Tera (HTML)": ["html"],
+  },
+  "languages": {
+    "Tera (HTML)": {
+      "formatter": {
+        "external": {
+          "command": "djlint",
+          "arguments": ["-", "--reformat", "--profile", "tera"],
+        },
+      },
+    },
   },
 }

@@ -54,6 +54,9 @@ _common:
     # remove bloat
     sudo pacman -Rns  --noconfirm discover plasma-workspace-wallpapers
 
+    # install HTML template formatter
+    uv tool install djlint
+
     # initialise packages
     rustup default stable
     sudo systemctl enable sddm bluetooth
