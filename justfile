@@ -90,7 +90,6 @@ pc_packages := replace_regex("
     nvidia-utils
     ollama-cuda
     steam
-    sunshine
 ", '\s+', ' ')
 
 _pc:
@@ -172,7 +171,6 @@ work: _common _laptop _work
 
 homelab_packages := replace_regex("
     libvirt
-    moonlight-qt
     nftables
     linux-headers
     nvidia-580xx-dkms
@@ -280,12 +278,6 @@ _homelab:
             sudo systemctl stop sddm
             sudo chvt 1
             ;;
-        steam)
-            mkdir -p "$HOME/.cache"
-            echo steam > "$HOME/.cache/htpc"
-            stop_app
-            sudo systemctl restart sddm
-            ;;
         http://*|https://*)
             mkdir -p "$HOME/.cache"
             echo "$app" > "$HOME/.cache/htpc"
@@ -293,7 +285,7 @@ _homelab:
             sudo systemctl restart sddm
             ;;
         *)
-            echo "usage: htpc-launch off | htpc-launch steam | htpc-launch https://..." >&2
+            echo "usage: htpc-launch off | htpc-launch https://..." >&2
             exit 1
             ;;
     esac
@@ -306,9 +298,6 @@ _homelab:
     # --ozone-platform=x11: netflix (widevine) video is black on the wayland backend with this nvidia driver
     url="$(cat "$HOME/.cache/htpc")"
     case "$url" in
-        steam)
-            exec moonlight stream 192.168.1.15 Steam --1080 --fps 60
-            ;;
         *youtube.com*)
             # the tv user agent and autoplay policy prevent a black screen after an off->youtube cycle
             exec brave \

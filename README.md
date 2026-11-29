@@ -344,7 +344,7 @@ The pc's IP `192.168.1.15` is reserved in the router for its MAC (`10:7c:61:3e:1
 
 ### HTPC
 
-The homelab doubles as the HTPC. Plasma is not started at boot. Home Assistant starts it over SSH when an app is chosen, and the app opens fullscreen. Choosing `off` stops the session. Browser apps open in Brave; `Steam` streams the pc's display (see below).
+The homelab doubles as the HTPC. Plasma is not started at boot. Home Assistant starts it over SSH when an app is chosen, and the app opens fullscreen. Choosing `off` stops the session. Browser apps open in Brave.
 
 #### Home Assistant SSH key
 
@@ -387,7 +387,7 @@ Accept the host key on the first connection. The first command should start Plas
 2. Create the dropdown: Settings -> Devices & services -> Helpers -> Create helper -> Dropdown.
 
    1. Name: `HTPC app`
-   1. Options: `Off`, `YouTube`, `Netflix`, `Prime`, `Steam`
+   1. Options: `Off`, `YouTube`, `Netflix`, `Prime`
    1. Icon: `mdi:television`
 
    This creates `input_select.htpc_app`.
@@ -395,7 +395,7 @@ Accept the host key on the first connection. The first command should start Plas
 3. Create the `HTPC app changed` automation (Settings -> Automations & scenes). It runs when `input_select.htpc_app` changes and does three things:
 
    1. Toggles the TV power (`script.toggle_tv_power`) when the choice and `input_boolean.is_tv_on` disagree: an app picked while the TV is off, or `Off` picked while the TV is on.
-   2. Sends the URL to the HTPC via `shell_command.htpc_launch`, looked up in a `url_map` automation variable keyed by the dropdown option: `YouTube: https://www.youtube.com/tv`, `Netflix: https://www.netflix.com`, `Prime: https://www.primevideo.com`, `Steam: steam`. `Off` is not in the map, so the lookup falls back to `off` and the HTPC stops. The keys must match the option values exactly, case included. The `Steam` value is not a URL; `htpc-launch` handles it as a special app.
+   2. Sends the URL to the HTPC via `shell_command.htpc_launch`, looked up in a `url_map` automation variable keyed by the dropdown option: `YouTube: https://www.youtube.com/tv`, `Netflix: https://www.netflix.com`, `Prime: https://www.primevideo.com`. `Off` is not in the map, so the lookup falls back to `off` and the HTPC stops. The keys must match the option values exactly, case included.
    3. Notifies the phone to launch the matching app: YouTube ReVanced for YouTube, KDE Connect for Netflix and Prime.
 
 4. Add the `HTPC app` dropdown to a dashboard. In other automations, set it with the `input_select.select_option` action.
@@ -423,25 +423,9 @@ Use the phone as a mouse and keyboard to drive the HTPC. `kdeconnect` is install
 3. In the YouTube phone app, go to Settings -> Watch on TV -> Enter TV code.
 4. The pairing lives in `~/.config/brave-htpc`, so it only needs doing once.
 
-#### Steam
-
-`Steam` is not a browser app. The games run on the pc (novigrad), and the homelab streams the pc's display to the TV: Moonlight on the homelab, paired with Sunshine on the pc. `moonlight-qt` and `sunshine` are installed from the justfile. Pair once on first use: Sunshine shows a PIN that you enter in the Moonlight client; the pairing then persists in `~/.config/sunshine` on the pc and `~/.config/Moonlight Game Streaming Project` on the homelab.
-
-Sunshine does not start on boot. To start streaming:
-
-1. On the pc, set the monitor to 16:9 (1920x1080) and turn HDR off, as the TV is SDR. 1920x1080 is used for streaming because the panel/driver rejects 2560x1440.
-2. Choose `Steam` in the dropdown. The homelab starts (or restarts) its Plasma session (so the stream starts fresh) and `htpc-session` runs `moonlight stream` on the `Steam` app at 1080p60. It simply waits until the pc is ready.
-3. On the pc, open the **Sunshine** app, which starts the Sunshine user service. Moonlight connects and the stream begins. Sunshine opens Steam Big Picture when the stream starts and closes it when the stream ends.
-
-When done, choose `Off` in the dropdown to stop the stream, then restore the monitor to the 21:9 desktop (3440x1440) and turn HDR back on.
-
-Sunshine keeps running on the pc after the stream ends; stop it with `systemctl --user stop app-dev.lizardbyte.app.Sunshine` if you want.
-
-Nothing on the pc is automated in this flow; the display is set manually. The `Steam` cases in `htpc-launch` and `htpc-session` are generated on the homelab by `_homelab` in the justfile.
-
 #### Adding an app
 
-This flow is for URL apps; `Steam` is a special app handled by `htpc-launch`.
+This flow is for URL apps.
 
 1. Add the name to the `input_select` options in Home Assistant.
 2. Add `Name: https://...` to the `url_map` in the HTPC automation.
