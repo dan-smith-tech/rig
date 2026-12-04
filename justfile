@@ -138,6 +138,7 @@ laptop: _common _laptop
 # --- work ---
 
 work_packages := replace_regex("
+    cernbox
     python-eduvpn-client
     python-eduvpn_common
     nodejs
