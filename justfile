@@ -27,6 +27,7 @@ packages := replace_regex("
     uv
     wl-clipboard
     zed
+    zola
     zsh
 ", '\s+', ' ')
 
