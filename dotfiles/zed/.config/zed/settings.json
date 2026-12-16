@@ -49,6 +49,7 @@
       "network_hosts": [],
     },
     "default_model": {
+      "effort": "xhigh",
       "provider": "ollama",
       "model": "qwen3.8:27b",
       "enable_thinking": true,
