@@ -67,7 +67,7 @@ _common:
 
     # sync the dotfiles
     cd "{{ justfile_directory() }}/dotfiles"
-    stow --adopt -t ~ nvim kitty zsh zed gitignore
+    stow --adopt -t ~ nvim kitty zsh zed
     git restore .
 
     # set zsh as the default shell
@@ -75,7 +75,6 @@ _common:
 
     # set the git defaults
     git config --global pull.rebase true
-    git config --global core.excludesfile "$HOME/.gitignore_global"
     git config --global core.editor nvim
     git config --global diff.tool kitty
     git config --global difftool.kitty.cmd 'kitten diff $LOCAL $REMOTE'
