@@ -23,6 +23,7 @@ alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 
 # git status in the prompt
+ZSH_THEME_GIT_PROMPT_CLEAN="%B%F{green}✓%f%b"
 source /usr/share/zsh/scripts/git-prompt.zsh
 setopt PROMPT_SUBST
 
