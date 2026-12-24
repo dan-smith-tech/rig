@@ -27,6 +27,13 @@ ZSH_THEME_GIT_PROMPT_CLEAN="%B%F{green}✓%f%b"
 source /usr/share/zsh/scripts/git-prompt.zsh
 setopt PROMPT_SUBST
 
+# git segment without gitprompt's trailing space + reset code
+_gp() {
+  local o r=$' %{\e[00m%}'
+  o=$(gitprompt)
+  print -rn -- "${o%"$r"}"
+}
+
 # display time taken by the previous command on current prompt
 zmodload zsh/datetime
 autoload -Uz add-zsh-hook
@@ -47,8 +54,8 @@ _t_end() {
 add-zsh-hook preexec _t_start
 add-zsh-hook precmd _t_end
 
-# show a timestamp before each executed command post-execution
-_live=$'%/$(gitprompt)${_took}\n%(!.#.$) '
+# display prompt with git segment and time taken
+_live=$'%/$(_gp)${_took}\n%(!.#.$) '
 PROMPT=$_live
 
 _stamp() {
@@ -61,7 +68,7 @@ _stamp() {
   # run the original accept-line
   zle .accept-line
 }
-# hook the builtin accept-line executed commands get timestamped
+# hook the builtin accept-line so executed commands get timestamped
 zle -N accept-line _stamp
 
 # rewrite the executed command to be single-line
