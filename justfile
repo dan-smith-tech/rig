@@ -29,6 +29,8 @@ packages := replace_regex("
     zed
     zola
     zsh
+    zsh-autosuggestions
+    zsh-syntax-highlighting
 ", '\s+', ' ')
 
 _common:
@@ -64,7 +66,7 @@ _common:
 
     # sync the dotfiles
     cd "{{ justfile_directory() }}/dotfiles"
-    stow --adopt -t ~ nvim kitty zshrc zed gitignore
+    stow --adopt -t ~ nvim kitty zsh zed gitignore
     git restore .
 
     # set zsh as the default shell
