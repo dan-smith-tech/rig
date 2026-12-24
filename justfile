@@ -9,6 +9,7 @@ packages := replace_regex("
     brave-bin
     catppuccin-plasma-colorscheme-mocha
     dolphin
+    git-prompt.zsh
     gwenview
     kdeconnect
     kitty

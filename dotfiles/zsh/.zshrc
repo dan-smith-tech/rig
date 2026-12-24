@@ -22,8 +22,12 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 
+# git status in the prompt
+source /usr/share/zsh/scripts/git-prompt.zsh
+setopt PROMPT_SUBST
+
 # show a timestamp before each executed command post-execution
-_live=$'%/\n%(!.#.$) '
+_live=$'%/$(gitprompt)\n%(!.#.$) '
 PROMPT=$_live
 
 _stamp() {
