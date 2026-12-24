@@ -26,8 +26,28 @@ alias diff='diff --color=auto'
 source /usr/share/zsh/scripts/git-prompt.zsh
 setopt PROMPT_SUBST
 
+# display time taken by the previous command on current prompt
+zmodload zsh/datetime
+autoload -Uz add-zsh-hook
+_took=''
+_t_start() { _t0=$EPOCHREALTIME }
+_t_end() {
+  _took=''
+  [[ -n $_t0 ]] || return
+  local -i s=$(( EPOCHREALTIME - _t0 ))
+  unset _t0
+  (( s >= 1 )) || return
+  if (( s >= 60 )); then
+    _took=" %F{8}$(( s / 60 ))m$(( s % 60 ))s%f"
+  else
+    _took=" %F{8}${s}s%f"
+  fi
+}
+add-zsh-hook preexec _t_start
+add-zsh-hook precmd _t_end
+
 # show a timestamp before each executed command post-execution
-_live=$'%/$(gitprompt)\n%(!.#.$) '
+_live=$'%/$(gitprompt)${_took}\n%(!.#.$) '
 PROMPT=$_live
 
 _stamp() {
